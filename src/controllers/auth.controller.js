@@ -5,7 +5,7 @@ const jwt = require("jsonwebtoken");
 
 const register = async (req, res) => {
   const { name, email, password, confirmPassword } = req.body;
-
+console.log("api hit")
   if (password != confirmPassword) {
     return res
       .status(400)
@@ -13,7 +13,7 @@ const register = async (req, res) => {
   }
   const hashedPassword = await bcrypt.hash(password, 10);
   const otp = Math.floor(100000 + Math.random() * 900000);
-
+console.log(name)
   const user = new User({
     name,
     email,
